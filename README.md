@@ -10,6 +10,19 @@ Upload a vendor invoice. TieOut reads it, checks it against the supplier list, p
 
 See [docs/PROCESS_MAP.md](docs/PROCESS_MAP.md) for the flow and every decision point.
 
+## Screens
+
+| Screen | What it is for |
+|---|---|
+| **Inbox** | Invoices waiting on a person, with the reason for each |
+| **Review** (open any invoice) | The document beside the decision: what was found, why it matters, what to do, then Approve or Reject. Stages, extracted fields and history are one tab away |
+| **All invoices** | The dashboard of past runs: totals, decision mix, filters and search |
+| **Vendors** | Suppliers, purchase order balances and payment history |
+| **Activity** | Automatic checks and every reviewer decision |
+| **Settings** | How decisions are made, the policy values and the demo reset |
+
+The due date shown is the printed one or, if none is printed, the invoice date plus the supplier's terms on file (and labelled so).
+
 ## Edge cases
 
 | # | Scenario | Why it is hard | Outcome |
@@ -58,7 +71,11 @@ app/pipeline/checks.py   all accounts-payable rules (no AI)
 app/pipeline/decide.py   decision and drafted next step
 app/pipeline/runner.py   the eight stages
 app/data/*.json          suppliers, purchase orders, paid invoices, policy
-app/static/              interface (plain HTML, CSS, JavaScript)
+app/static/app.js        navigation and starting a run (plain JavaScript modules, no build step)
+app/static/review.js     review workspace: document viewer, findings, approve and reject
+app/static/pages.js      inbox, all invoices, vendors, activity, settings
+app/static/ui.js         formatting, status language, icons, API client
+app/static/styles.css    design tokens, components and responsive layout
 ```
 
 ## Assumptions

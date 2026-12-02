@@ -2,7 +2,7 @@
 import hashlib
 import logging
 import time
-from datetime import date
+from datetime import date, timedelta
 
 from . import checks as rules
 from .common import Check, D, money
@@ -29,7 +29,7 @@ def new_record(filename: str) -> dict:
         "stages": [{"id": i, "title": t, "hint": h, "state": "pending", "outcome": None,
                     "summary": "", "ms": None, "checks": []} for i, t, h in STAGES],
         "extraction": None, "meta": {}, "decision": None, "line_table": [],
-        "po_number": None, "vendor_id": None, "net": None, "lines": [], "audit": [],
+        "po_number": None, "vendor_id": None, "net": None, "lines": [], "audit": [], "pages": None,
     }
 
 
@@ -45,6 +45,19 @@ def _stage_summary(found):
         return flagged[0].summary
     useful = [c for c in found if c.status == "pass"] or found
     return useful[0].summary if len(useful) == 1 else f"{len(useful)} checks passed."
+
+
+def _due_date(extraction, vendor):
+    """The printed due date, or else the invoice date plus the supplier's terms on file."""
+    if extraction.get("due_date"):
+        return extraction["due_date"], "printed"
+    if vendor:
+        try:
+            issued = date.fromisoformat(extraction.get("invoice_date"))
+        except (TypeError, ValueError):
+            return None, None
+        return (issued + timedelta(days=vendor["terms_days"])).isoformat(), "terms"
+    return None, None
 
 
 def run_pipeline(data: bytes, record: dict, prior_runs: list, save, today: date | None = None, reader=read_document):
@@ -91,7 +104,8 @@ def run_pipeline(data: bytes, record: dict, prior_runs: list, save, today: date 
         finish("intake", began, [Check("file", "File", "fail", str(exc), "reject")])
         return stop_early("reject", str(exc), "Ask the sender for a readable PDF invoice.")
     ctx["info"] = info
-    kind = "scanned image, no text layer" if info["scanned"] else "digital PDF with a text layer"
+    record["pages"] = info["pages"]
+    kind ="scanned image, no text layer" if info["scanned"] else "digital PDF with a text layer"
     finish("intake", began, [Check("file", "File", "pass",
                                    f"{info['pages']} page(s), {kind}. Fingerprint {file_hash[:10]}.")])
 
@@ -137,6 +151,7 @@ def run_pipeline(data: bytes, record: dict, prior_runs: list, save, today: date 
     record["vendor_name"] = vendor["name"] if vendor else extraction.get("vendor_name")
     record["po_number"] = po["po_number"] if po else None
     record["po_source"] = ctx.get("po_source")
+    record["due_date"], record["due_source"] = _due_date(extraction, vendor)
     net = ctx.get("net")
     record["net"] = float(round(net, 2)) if net is not None else None
     record["lines"] = ctx.get("matched_lines", [])

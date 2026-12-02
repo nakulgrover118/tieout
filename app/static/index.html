@@ -4,53 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TieOut · Invoice decisions you can audit</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163a5f'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="#process">
-      <span class="logo" aria-hidden="true">✓</span>
-      <span><strong>TieOut</strong><small>Invoice decisions you can audit</small></span>
-    </a>
-    <nav id="nav">
-      <a href="#process" data-view="process">Process an invoice</a>
-      <a href="#dashboard" data-view="dashboard">Dashboard <span id="queue-count" class="count" hidden></span></a>
-      <a href="#reference" data-view="reference">Reference data</a>
-      <a href="#rules" data-view="rules">How it decides</a>
-    </nav>
-    <div class="top-right">
-      <span id="reader-badge" class="badge">Checking reader…</span>
-      <button id="reset" class="quiet"title="Clear run history so the demo starts fresh">Reset demo</button>
-    </div>
-  </header>
-
-  <main>
-    <section id="view-process" class="view">
-      <div id="picker">
-        <div class="intro">
-          <h1>Drop in an invoice. Get a decision you can defend.</h1>
-          <p>Every invoice is checked against the approved supplier list, open purchase orders and payment history of
-             <b>Harbor &amp; Finch Manufacturing</b> (a demo company). Nothing is paid or emailed automatically.</p>
-        </div>
-        <label id="drop" class="drop">
-          <input id="file" type="file" accept=".pdf,.png,.jpg,.jpeg" hidden>
-          <strong>Upload an invoice</strong>
-          <span>Drag a PDF, PNG or JPG here, or click to browse (8 MB, 6 pages max)</span>
-          <span class="fine">Demo only: do not upload real or confidential documents.</span>
-        </label>
-        <h2>Or run a prepared scenario</h2>
-        <div id="samples" class="samples"></div>
+  <a class="skip" href="#main" data-skip>Skip to content</a>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#inbox" aria-label="TieOut, go to inbox">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+        <span>TieOut</span>
+      </a>
+      <a class="btn primary new-invoice" href="#new" aria-label="New invoice" title="New invoice">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New invoice</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#inbox" data-nav="inbox" title="Inbox">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg>
+          <span>Inbox</span><b id="queue-count" class="count" hidden></b>
+        </a>
+        <a href="#invoices" data-nav="invoices" title="All invoices">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span>All invoices</span>
+        </a>
+        <a href="#vendors" data-nav="vendors" title="Vendors">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-5h4v5"/></svg>
+          <span>Vendors</span>
+        </a>
+        <a href="#activity" data-nav="activity" title="Activity">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Activity</span>
+        </a>
+        <a href="#settings" data-nav="settings" title="Settings">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="side-foot">
+        <span id="reader-badge" class="reader">Checking reader…</span>
+        <span class="company">Harbor &amp; Finch · demo</span>
       </div>
-      <div id="run" hidden></div>
-    </section>
+    </aside>
 
-    <section id="view-dashboard" class="view" hidden></section>
-    <section id="view-reference" class="view" hidden></section>
-    <section id="view-rules" class="view" hidden></section>
-  </main>
+    <main id="main" tabindex="-1"></main>
+  </div>
 
-  <div id="toast" role="status" hidden></div>
-  <script src="/static/app.js"></script>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">Reset the demo?</h2>
+      <p>This deletes every processed invoice and reviewer decision, and restores purchase order balances.</p>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel">Cancel</button>
+        <button class="btn danger-solid" value="reset">Delete history</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/static/app.js"></script>
 </body>
 </html>

@@ -120,7 +120,8 @@ def list_runs():
             "po_number": run.get("po_number"), "status": run.get("final_status"),
             "auto_status": decision.get("status"), "headline": decision.get("headline"),
             "decided_by": decision.get("decided_by", []), "duration_ms": run.get("duration_ms"),
-            "reviewed": bool(run.get("audit")),
+            "reviewed": bool(run.get("audit")), "audit": run.get("audit", []),
+            "due_date": run.get("due_date") or extraction.get("due_date"),
         })
     return rows
 
@@ -153,21 +154,27 @@ def get_file(run_id: str):
 
 
 @app.get("/api/runs/{run_id}/preview")
-def get_preview(run_id: str):
-    """First page as an image, so the document shows in any browser."""
+def get_preview(run_id: str, page: int = 1):
+    """One page as an image, so the document shows in any browser."""
     get_or_404(run_id)
     data = store.file(run_id) or b""
-    if data.startswith(b"\x89PNG"):
-        return Response(data, media_type="image/png")
-    if data.startswith(b"\xff\xd8\xff"):
-        return Response(data, media_type="image/jpeg")
+    for magic, mime in ((b"\x89PNG", "image/png"), (b"\xff\xd8\xff", "image/jpeg")):
+        if data.startswith(magic):
+            if page != 1:
+                raise HTTPException(404, "No such page.")
+            return Response(data, media_type=mime)
     if not data.startswith(b"%PDF-"):
         raise HTTPException(404, "No preview for this file type.")
     try:
         with render_lock:  # pdfium is not thread safe
-            page = pypdfium2.PdfDocument(data)[0]
-            width = page.get_size()[0]
-            image = page.render(scale=min(2.0, 1300 / max(width, 1))).to_pil()
+            document = pypdfium2.PdfDocument(data)
+            if not 1 <= page <= len(document):
+                raise HTTPException(404, "No such page.")
+            sheet = document[page - 1]
+            width = sheet.get_size()[0]
+            image = sheet.render(scale=min(2.0, 1300 / max(width, 1))).to_pil()
+    except HTTPException:
+        raise
     except Exception as exc:
         raise HTTPException(404, "This PDF could not be previewed.") from exc
     buffer = io.BytesIO()

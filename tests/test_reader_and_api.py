@@ -115,6 +115,23 @@ def test_upload_run_review_and_reset(client):
     assert client.get("/api/runs").json() == []
 
 
+def test_data_the_screens_rely_on(client):
+    run = finished(client, data={"sample": "02_brightline_bank_change.pdf"})
+    assert run["pages"] == 1
+    preview = f"/api/runs/{run['id']}/preview"
+    assert client.get(preview + "?page=1").status_code == 200
+    assert client.get(preview + "?page=2").status_code == 404
+    assert client.get(preview + "?page=0").status_code == 404
+
+    # No due date is printed on the sample, so it comes from the supplier's terms.
+    assert run["due_source"] == "terms"
+    row = client.get("/api/runs").json()[0]
+    assert row["due_date"] == run["due_date"] and row["audit"] == []
+    client.post(f"/api/runs/{run['id']}/review",
+                json={"action": "reject", "note": "Account not confirmed", "reviewer": "AB"})
+    assert client.get("/api/runs").json()[0]["audit"][0]["reviewer"] == "AB"
+
+
 def test_processing_the_same_sample_twice_is_a_duplicate(client):
     assert finished(client, data={"sample": "01_apex_clean.pdf"})["final_status"] == "APPROVED"
     assert next(s for s in client.get("/api/samples").json() if s["file"] == "01_apex_clean.pdf")["processed"]
