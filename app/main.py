@@ -48,6 +48,15 @@ for _stale in store.all():
         store.save(_stale["id"], _stale, "error")
 
 
+@app.middleware("http")
+async def revalidate_screens(request, call_next):
+    """Make browsers check for a newer page, script and style after a deploy."""
+    response = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 def samples():
     return json.loads((SAMPLES / "manifest.json").read_text(encoding="utf-8"))
 

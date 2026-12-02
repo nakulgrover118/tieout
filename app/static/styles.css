@@ -19,6 +19,8 @@ button:disabled { opacity: .5; cursor: default; }
 button.ghost { background: transparent; color: var(--brand); border-color: var(--line); }
 button.ghost:hover { border-color: var(--brand); }
 button.danger { background: #fff; color: var(--critical); border-color: var(--critical); }
+button.quiet { background: none; border: 0; color: var(--muted); font-weight: 400; font-size: 12px; text-decoration: underline; padding: 4px; }
+button.quiet:hover { color: var(--ink); }
 :focus-visible { outline: 3px solid #5b8fd6; outline-offset: 2px; }
 
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding: 10px 24px; background: var(--surface); border-bottom: 1px solid var(--line); }
@@ -63,18 +65,30 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px; }
 .run-head h1 { font-size: 20px; margin: 0; overflow-wrap: anywhere; }
 .run-head .sub { color: var(--muted); font-size: 13px; }
 
-.verdict { border-radius: var(--radius); border: 1px solid var(--line); border-left: 8px solid; padding: 18px 20px; margin-bottom: 16px; background: var(--surface); animation: rise .35s ease; }
+.verdict { border-radius: var(--radius); border: 1px solid var(--line); border-left: 8px solid; padding: 16px 20px; margin-bottom: 16px; background: var(--surface); animation: rise .35s ease; }
+.verdict.pending { border-left-color: var(--brand); min-height: 230px; animation: none; }
+.progress { display: flex; gap: 4px; max-width: 520px; margin: 14px 0 10px; }
+.progress span { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
+.progress span.pass { background: var(--good); } .progress span.warn { background: var(--warn); }
+.progress span.fail { background: var(--critical); } .progress span.now { background: var(--brand); }
+.wait { color: var(--muted); font-size: 13px; }
 .verdict.APPROVED { border-left-color: var(--good); background: var(--good-bg); }
 .verdict.REVIEW { border-left-color: var(--warn); background: var(--warn-bg); }
 .verdict.HOLD { border-left-color: var(--serious); background: var(--serious-bg); }
 .verdict.REJECTED { border-left-color: var(--critical); background: var(--critical-bg); }
 .verdict .label { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
 .verdict .headline { font-size: 16px; margin: 4px 0 0; max-width: 900px; }
-.verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
-.verdict-grid ul { margin: 0; padding-left: 18px; }
-.verdict-grid li { margin-bottom: 5px; font-size: 14px; }
-.message { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 13px; }
-.message header { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.verdict h3 { margin: 12px 0 4px; }
+.verdict ul { margin: 0; padding-left: 18px; }
+.verdict li { margin-bottom: 3px; font-size: 14px; }
+.verdict .verified { margin: 12px 0 0; font-size: 14px; }
+.evidence { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.evidence div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; min-width: 130px; }
+.evidence dt { font-size: 12px; color: var(--muted); }
+.evidence dd { margin: 0; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.message { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13px; margin-top: 12px; max-width: 760px; }
+.message summary { cursor: pointer; }
+.message header { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-top: 8px; }
 .message .to { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .message pre { white-space: pre-wrap; font: inherit; margin: 8px 0 0; }
 .message button { padding: 3px 10px; font-size: 12px; }
@@ -96,9 +110,24 @@ input[type=text], textarea { border: 1px solid var(--line); border-radius: 8px; 
 .stage.fail .dot { border-color: var(--critical); color: var(--critical); background: var(--critical-bg); }
 .stage.running .dot { border-color: var(--brand); border-top-color: transparent; animation: spin .8s linear infinite; }
 .stage.pending, .stage.skipped { opacity: .45; }
-.stage h3 { margin: 3px 0 0; display: flex; justify-content: space-between; gap: 8px; }
-.stage h3 small { color: var(--muted); font-weight: 400; }
+.stage .body { min-width: 0; }
+.stage h3 { margin: 3px 0 0; display: flex; align-items: center; gap: 8px; }
+.stage h3 small { color: var(--muted); font-weight: 400; margin-left: auto; }
+.tag { font-size: 10.5px; font-weight: 700; padding: 0 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.tag.ai { background: var(--brand); border-color: var(--brand); color: #fff; }
 .stage .hint { color: var(--muted); font-size: 13px; }
+.stage summary { cursor: pointer; list-style: none; border-radius: 6px; }
+.stage summary::-webkit-details-marker { display: none; }
+.stage summary h3 > span:first-child::after { content: " ▸"; color: var(--muted); }
+.stage details[open] > summary h3 > span:first-child::after { content: " ▾"; }
+.stage .brief { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stage details[open] .brief, .stage details:not([open]) .what { display: none; }
+.lines { margin-top: 8px; }
+.lines h4 { font-size: 12.5px; margin: 0 0 4px; }
+.lines table { font-size: 12.5px; }
+.lines th, .lines td { padding: 5px 4px; }
+.lines td.n, .lines th.n { white-space: normal; }
+.why { max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .checks { list-style: none; margin: 8px 0 0; padding: 0; animation: rise .3s ease; }
 .check { display: grid; grid-template-columns: 18px 1fr; gap: 6px; font-size: 13.5px; padding: 6px 8px; border-radius: 8px; }
 .check.fail { background: var(--critical-bg); }
@@ -157,7 +186,8 @@ tr.click { cursor: pointer; } tr.click:hover { background: var(--brand-soft); }
   main { padding: 16px; }
   .top { position: static; padding: 10px 16px; gap: 10px; }
   .top-right { margin-left: 0; }
-  .columns, .verdict-grid { grid-template-columns: 1fr; }
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .verdict.pending { min-height: 0; }
   .side { position: static; max-height: none; }
   .review form { grid-template-columns: 1fr; }
 }
