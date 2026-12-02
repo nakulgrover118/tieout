@@ -41,6 +41,9 @@ const VERDICT_NOTE = {
   REJECTED: "This document must not be paid.",
 };
 
+// Where a due date came from, when it is not confirmed as printed on the page.
+const DUE_NOTE = { terms: "from supplier terms", scan: "read from the scan" };
+
 let generation = 0; // bumps on every navigation so old polling loops stop
 let state = null;
 
@@ -177,7 +180,7 @@ function paintHead() {
   const dueDate = (complete && run.due_date) || x?.due_date;
   // Until the checks finish, a missing date may still be worked out from terms.
   const due = !x || (!dueDate && !complete) ? "–" : !dueDate ? '<span class="none">Not stated</span>'
-    : esc(day(dueDate)) + (complete && run.due_source === "terms" ? '<small>from supplier terms</small>' : "");
+    : esc(day(dueDate)) + (complete && DUE_NOTE[run.due_source] ? `<small>${DUE_NOTE[run.due_source]}</small>` : "");
 
   $("#ws-file").textContent = run.filename;
   $("#ws-head").innerHTML = `

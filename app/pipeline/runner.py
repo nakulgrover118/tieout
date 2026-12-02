@@ -7,7 +7,7 @@ from datetime import date, timedelta
 from . import checks as rules
 from .common import Check, D, money
 from .decide import DECISIONS, decide
-from .extract import ExtractionError, grounding, inspect_file, read_document
+from .extract import ExtractionError, date_on_page, grounding, inspect_file, read_document
 
 log = logging.getLogger("tieout.runner")
 
@@ -47,10 +47,11 @@ def _stage_summary(found):
     return useful[0].summary if len(useful) == 1 else f"{len(useful)} checks passed."
 
 
-def _due_date(extraction, vendor):
-    """The printed due date, or else the invoice date plus the supplier's terms on file."""
+def _due_date(extraction, vendor, scanned):
+    """The due date on the document, or else the invoice date plus the supplier's terms on file."""
     if extraction.get("due_date"):
-        return extraction["due_date"], "printed"
+        # A scan has no text layer to confirm it against, so the source says so.
+        return extraction["due_date"], "scan" if scanned else "printed"
     if vendor:
         try:
             issued = date.fromisoformat(extraction.get("invoice_date"))
@@ -117,6 +118,9 @@ def run_pipeline(data: bytes, record: dict, prior_runs: list, save, today: date 
         message = f"Could not read this scanned document. {meta.get('fallback_reason') or ''}".strip()
         finish("read", began, [Check("reader", "Reader", "fail", message, "review")])
         return stop_early("review", message, "A person needs to key this invoice by hand.")
+    # A model may work a due date out from "Net 30". On a digital PDF, keep it only if it is printed.
+    if info["text"] and extraction.get("due_date") and not date_on_page(extraction["due_date"], info["text"]):
+        extraction["due_date"] = None
     ctx["extraction"] = record["extraction"] = extraction
     ctx["ungrounded"] = grounding(extraction, info["text"]) if meta["engine"].startswith("AI") else []
     count = len(extraction.get("line_items") or [])
@@ -151,7 +155,7 @@ def run_pipeline(data: bytes, record: dict, prior_runs: list, save, today: date 
     record["vendor_name"] = vendor["name"] if vendor else extraction.get("vendor_name")
     record["po_number"] = po["po_number"] if po else None
     record["po_source"] = ctx.get("po_source")
-    record["due_date"], record["due_source"] = _due_date(extraction, vendor)
+    record["due_date"], record["due_source"] = _due_date(extraction, vendor, info["scanned"])
     net = ctx.get("net")
     record["net"] = float(round(net, 2)) if net is not None else None
     record["lines"] = ctx.get("matched_lines", [])

@@ -60,6 +60,7 @@ Rules:
 - Copy only what is printed. If a field is not printed, return null. Never guess, infer or calculate.
 - document_type is "invoice" only if it requests payment for goods or services.
 - invoice_date and due_date as YYYY-MM-DD. tax_rate as a percentage number (8 for 8%).
+- due_date only if a calendar date for payment is printed. Payment terms such as "Net 30" are not a due date: return null.
 - po_reference exactly as written (for example "P.O. #4501" or "your order 4501").
 - tax_included_in_prices is true only if the document says the prices or total include tax.
 - vendor_name is the supplier issuing the document, not the customer being billed.
@@ -165,6 +166,22 @@ def parse_date(value):
         except ValueError:
             continue
     return None
+
+
+def date_on_page(value, text: str) -> bool:
+    """Is this date printed on the page, in any of the usual ways of writing it?"""
+    try:
+        found = datetime.strptime(str(value), "%Y-%m-%d")
+    except ValueError:
+        return str(value).lower() in text.lower()
+    # "27th Dec. 2026", "12/27/2026" and "2026-12-27" all reduce to plain words.
+    page = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", text.lower())
+    page = re.sub(r"\b0+(?=\d)", "", " ".join(re.findall(r"[a-z]+|\d+", page)))
+    y, m, d = found.year, found.month, found.day
+    months = [str(m), found.strftime("%b").lower(), found.strftime("%B").lower()]
+    written = [f"{y} {m} {d}"] + [form for mo in months for year in (y, y % 100)
+                                  for form in (f"{d} {mo} {year}", f"{mo} {d} {year}")]
+    return any(re.search(rf"\b{form}\b", page) for form in written)
 
 
 def _find(pattern, text, flags=re.I | re.M):

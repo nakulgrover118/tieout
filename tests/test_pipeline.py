@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from app.pipeline.common import normalise_invoice_number
-from app.pipeline.extract import FIELDS, read_document
+from app.pipeline.extract import FIELDS, date_on_page, read_document
 from app.pipeline.runner import new_record, run_pipeline
 
 SAMPLES = Path(__file__).resolve().parent.parent / "samples"
@@ -51,6 +51,29 @@ def run(name, prior=(), reader=read_document, today=TODAY):
     record = run_pipeline(data, new_record(name), list(prior), lambda r: None, today=today, reader=reader)
     record["file_hash"] = hashlib.sha256(data).hexdigest()
     return record
+
+
+def test_a_due_date_the_model_worked_out_is_not_shown_as_printed():
+    # The sample prints "Net 30" and no due date.
+    record = run("01_apex_clean.pdf", reader=text_edit(due_date="2026-12-18"))
+    assert record["extraction"]["due_date"] is None
+    assert (record["due_date"], record["due_source"]) == ("2026-12-18", "terms")
+
+    # A date that is on the page is kept. A scan has no text to check against.
+    assert run("01_apex_clean.pdf", reader=text_edit(due_date="2026-11-18"))["due_source"] == "printed"
+
+    def dated_scan(data, info):
+        extraction, meta = scan_transcription(data, info)
+        extraction["due_date"] = "2026-12-19"
+        return extraction, meta
+    assert run("05_evergreen_scanned_no_po.pdf", reader=dated_scan)["due_source"] == "scan"
+
+
+@pytest.mark.parametrize("text", ["Due 2026-12-07", "Due: 7 Dec 2026", "Pay by December 7th, 2026",
+                                  "Due date 12/07/2026", "07.12.2026", "07-Dec-26"])
+def test_dates_are_recognised_however_they_are_written(text):
+    assert date_on_page("2026-12-07", text)
+    assert not date_on_page("2026-12-17", text)
 
 
 def as_prior(record, run_id="r1", final_status=None):

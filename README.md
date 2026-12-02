@@ -21,7 +21,7 @@ See [docs/PROCESS_MAP.md](docs/PROCESS_MAP.md) for the flow and every decision p
 | **Activity** | Automatic checks and every reviewer decision |
 | **Settings** | How decisions are made, the policy values and the demo reset |
 
-The due date shown is the printed one or, if none is printed, the invoice date plus the supplier's terms on file (and labelled so).
+The due date shown is the one on the document or, failing that, the invoice date plus the supplier's terms on file (labelled "from supplier terms"). On a digital PDF a date the AI returns is kept only if it appears in the file's text; on a scan it cannot be checked and is labelled "read from the scan".
 
 ## Edge cases
 
