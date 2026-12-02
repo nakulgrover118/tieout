@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+/data/
+.claude/
+# Personal preparation notes: kept on this machine only
+docs/DEMO_SCRIPT.md
+docs/SUBMISSION.md

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "V001", "name": "Apex Industrial Supplies", "aliases": ["Apex Industrial Supplies Inc"],
+    "tax_id": "47-2219845", "routing": "071000013", "account": "4417829930",
+    "email": "billing@apexindustrial.example", "phone": "+1 312 555 0142",
+    "status": "approved", "tax_rate": 8.0, "terms_days": 30
+  },
+  {
+    "id": "V002", "name": "Brightline Packaging Co", "aliases": ["Brightline Packaging"],
+    "tax_id": "36-4481207", "routing": "071921891", "account": "9920013457",
+    "email": "accounts@brightline.example", "phone": "+1 630 555 0188",
+    "status": "approved", "tax_rate": 8.0, "terms_days": 30
+  },
+  {
+    "id": "V003", "name": "Cobalt Logistics LLC", "aliases": ["Cobalt Logistics"],
+    "tax_id": "84-1937265", "routing": "111000025", "account": "6650028841",
+    "email": "ar@cobaltlogistics.example", "phone": "+1 214 555 0119",
+    "status": "approved", "tax_rate": 0.0, "terms_days": 15
+  },
+  {
+    "id": "V004", "name": "Delta Office Interiors", "aliases": ["Delta Office Interiors Ltd"],
+    "tax_id": "22-7765409", "routing": "021200339", "account": "3381176024",
+    "email": "invoices@deltaoffice.example", "phone": "+1 973 555 0163",
+    "status": "approved", "tax_rate": 8.0, "terms_days": 45
+  },
+  {
+    "id": "V005", "name": "Evergreen Chemical Works", "aliases": ["Evergreen Chemical"],
+    "tax_id": "59-3302871", "routing": "063100277", "account": "1100457762",
+    "email": "finance@evergreenchem.example", "phone": "+1 813 555 0175",
+    "status": "approved", "tax_rate": 6.0, "terms_days": 30
+  },
+  {
+    "id": "V006", "name": "Fulton Electrical Services", "aliases": ["Fulton Electrical"],
+    "tax_id": "31-9087712", "routing": "042000314", "account": "7745001298",
+    "email": "billing@fultonelectrical.example", "phone": "+1 513 555 0131",
+    "status": "blocked", "blocked_reason": "Insurance certificate lapsed; compliance review open",
+    "tax_rate": 7.0, "terms_days": 30
+  }
+]

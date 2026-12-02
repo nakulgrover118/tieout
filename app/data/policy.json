@@ -1,0 +1,15 @@
+{
+  "company_name": "Harbor & Finch Manufacturing",
+  "currency": "USD",
+  "price_tolerance_pct": 2.0,
+  "po_tolerance_pct": 2.0,
+  "po_tolerance_cap": 100.0,
+  "rounding_tolerance": 0.05,
+  "tax_rate_tolerance_pts": 0.5,
+  "manager_approval_limit": 10000.0,
+  "max_invoice_age_days": 180,
+  "possible_duplicate_window_days": 45,
+  "po_inference_min_score": 0.7,
+  "po_inference_min_margin": 0.15,
+  "line_match_min_similarity": 0.5
+}

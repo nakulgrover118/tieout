@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TieOut · Invoice decisions you can audit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163a5f'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#process">
+      <span class="logo" aria-hidden="true">✓</span>
+      <span><strong>TieOut</strong><small>Invoice decisions you can audit</small></span>
+    </a>
+    <nav id="nav">
+      <a href="#process" data-view="process">Process an invoice</a>
+      <a href="#dashboard" data-view="dashboard">Dashboard <span id="queue-count" class="count" hidden></span></a>
+      <a href="#reference" data-view="reference">Reference data</a>
+      <a href="#rules" data-view="rules">How it decides</a>
+    </nav>
+    <div class="top-right">
+      <span id="reader-badge" class="badge">Checking reader…</span>
+      <button id="reset" class="ghost" title="Clear run history so the demo starts fresh">Reset demo</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-process" class="view">
+      <div id="picker">
+        <div class="intro">
+          <h1>Drop in an invoice. Get a decision you can defend.</h1>
+          <p>Every invoice is checked against the approved supplier list, open purchase orders and payment history of
+             <b>Harbor &amp; Finch Manufacturing</b> (a demo company). Nothing is paid or emailed automatically.</p>
+        </div>
+        <label id="drop" class="drop">
+          <input id="file" type="file" accept=".pdf,.png,.jpg,.jpeg" hidden>
+          <strong>Upload an invoice</strong>
+          <span>Drag a PDF, PNG or JPG here, or click to browse (8 MB, 6 pages max)</span>
+          <span class="fine">Demo only: do not upload real or confidential documents.</span>
+        </label>
+        <h2>Or run a prepared scenario</h2>
+        <div id="samples" class="samples"></div>
+      </div>
+      <div id="run" hidden></div>
+    </section>
+
+    <section id="view-dashboard" class="view" hidden></section>
+    <section id="view-reference" class="view" hidden></section>
+    <section id="view-rules" class="view" hidden></section>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

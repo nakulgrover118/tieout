@@ -1,0 +1,21 @@
+databases:
+  - name: tieout-db
+    plan: free
+
+services:
+  - type: web
+    name: tieout
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GEMINI_API_KEY
+        sync: false   # Render asks for it; it never lives in the repository
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tieout-db
+          property: connectionString

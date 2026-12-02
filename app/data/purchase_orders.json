@@ -1,0 +1,66 @@
+[
+  {
+    "po_number": "PO-4501", "vendor_id": "V001", "currency": "USD", "status": "open",
+    "owner": "Maya Chen", "owner_email": "maya.chen@harborfinch.example", "created": "2026-10-28",
+    "lines": [
+      {"line": 1, "sku": "HB-M8-100", "description": "Hex bolts M8, box of 100", "qty": 40, "unit_price": 18.50, "received_qty": 40},
+      {"line": 2, "sku": "GL-NIT-L", "description": "Safety gloves nitrile, pair", "qty": 200, "unit_price": 3.20, "received_qty": 200},
+      {"line": 3, "sku": "CD-45", "description": "Cutting discs 4.5 inch", "qty": 150, "unit_price": 2.40, "received_qty": 150}
+    ]
+  },
+  {
+    "po_number": "PO-4502", "vendor_id": "V002", "currency": "USD", "status": "open",
+    "owner": "Daniel Ortiz", "owner_email": "daniel.ortiz@harborfinch.example", "created": "2026-10-30",
+    "lines": [
+      {"line": 1, "sku": "CTN-12108", "description": "Corrugated cartons 12x10x8", "qty": 5000, "unit_price": 0.84, "received_qty": 5000},
+      {"line": 2, "sku": "PW-500", "description": "Pallet wrap rolls 500mm", "qty": 120, "unit_price": 11.00, "received_qty": 120}
+    ]
+  },
+  {
+    "po_number": "PO-4503", "vendor_id": "V003", "currency": "USD", "status": "open",
+    "owner": "Priya Raman", "owner_email": "priya.raman@harborfinch.example", "created": "2026-09-15",
+    "lines": [
+      {"line": 1, "sku": "FTL-CHI-DAL", "description": "Full truckload freight Chicago to Dallas, per load", "qty": 10, "unit_price": 1200.00, "received_qty": 10}
+    ]
+  },
+  {
+    "po_number": "PO-4504", "vendor_id": "V004", "currency": "USD", "status": "open",
+    "owner": "Sam Whitaker", "owner_email": "sam.whitaker@harborfinch.example", "created": "2026-09-22",
+    "lines": [
+      {"line": 1, "sku": "CH-ERG-2", "description": "Ergonomic task chair", "qty": 20, "unit_price": 245.00, "received_qty": 20},
+      {"line": 2, "sku": "DSK-HA-14", "description": "Height adjustable desk", "qty": 10, "unit_price": 410.00, "received_qty": 10}
+    ]
+  },
+  {
+    "po_number": "PO-4505", "vendor_id": "V005", "currency": "USD", "status": "open",
+    "owner": "Maya Chen", "owner_email": "maya.chen@harborfinch.example", "created": "2026-11-02",
+    "lines": [
+      {"line": 1, "sku": "DGR-200", "description": "Industrial degreaser 200L drum", "qty": 12, "unit_price": 385.00, "received_qty": 12},
+      {"line": 2, "sku": "NTR-25", "description": "Acid neutralizer 25kg bag", "qty": 20, "unit_price": 64.00, "received_qty": 20}
+    ]
+  },
+  {
+    "po_number": "PO-4506", "vendor_id": "V005", "currency": "USD", "status": "open",
+    "owner": "Daniel Ortiz", "owner_email": "daniel.ortiz@harborfinch.example", "created": "2026-11-09",
+    "lines": [
+      {"line": 1, "sku": "FLS-20", "description": "Floor sealant 20L pail", "qty": 6, "unit_price": 210.00, "received_qty": 6},
+      {"line": 2, "sku": "ABS-15", "description": "Absorbent granules 15kg", "qty": 30, "unit_price": 22.00, "received_qty": 30}
+    ]
+  },
+  {
+    "po_number": "PO-4507", "vendor_id": "V001", "currency": "USD", "status": "open",
+    "owner": "Sam Whitaker", "owner_email": "sam.whitaker@harborfinch.example", "created": "2026-11-05",
+    "lines": [
+      {"line": 1, "sku": "RC-6001", "description": "Respirator cartridges", "qty": 60, "unit_price": 7.75, "received_qty": 60},
+      {"line": 2, "sku": "EP-200", "description": "Foam ear plugs, box of 200", "qty": 25, "unit_price": 14.00, "received_qty": 25}
+    ]
+  },
+  {
+    "po_number": "PO-4508", "vendor_id": "V002", "currency": "USD", "status": "open",
+    "owner": "Priya Raman", "owner_email": "priya.raman@harborfinch.example", "created": "2026-11-06",
+    "lines": [
+      {"line": 1, "sku": "KT-48", "description": "Kraft paper tape 48mm roll", "qty": 400, "unit_price": 2.50, "received_qty": 400},
+      {"line": 2, "sku": "VF-BIO", "description": "Biodegradable void fill, bag", "qty": 40, "unit_price": 18.00, "received_qty": 40}
+    ]
+  }
+]

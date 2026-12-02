@@ -1,0 +1,17 @@
+[
+  {
+    "vendor_id": "V003", "invoice_number": "CL-8812", "invoice_date": "2026-10-16",
+    "po_number": "PO-4503", "net": 8400.00, "total": 8400.00, "status": "paid", "paid_date": "2026-10-30",
+    "lines": [{"po_line": 1, "qty": 7, "amount": 8400.00}]
+  },
+  {
+    "vendor_id": "V004", "invoice_number": "DOI-0457", "invoice_date": "2026-10-06",
+    "po_number": "PO-4504", "net": 4900.00, "total": 5292.00, "status": "paid", "paid_date": "2026-11-17",
+    "lines": [{"po_line": 1, "qty": 20, "amount": 4900.00}]
+  },
+  {
+    "vendor_id": "V001", "invoice_number": "APX-2026-0988", "invoice_date": "2026-09-29",
+    "po_number": "PO-4466", "net": 2210.00, "total": 2386.80, "status": "paid", "paid_date": "2026-10-28",
+    "lines": []
+  }
+]

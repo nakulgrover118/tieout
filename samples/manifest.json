@@ -1,0 +1,58 @@
+[
+  {
+    "file": "01_apex_clean.pdf",
+    "kind": "Happy path",
+    "expected": "APPROVED",
+    "title": "Clean invoice",
+    "story": "Supplier, bank account, PO, quantities, prices and tax all tie out."
+  },
+  {
+    "file": "02_brightline_bank_change.pdf",
+    "kind": "Edge case 1",
+    "expected": "HOLD",
+    "title": "Changed bank account",
+    "story": "Ties out perfectly to the PO, but asks to be paid somewhere new."
+  },
+  {
+    "file": "03_delta_resubmitted.pdf",
+    "kind": "Edge case 2",
+    "expected": "REJECTED",
+    "title": "Paid invoice, resubmitted",
+    "story": "Already paid as DOI-0457. Comes back dated later, written as 'DOI 457'."
+  },
+  {
+    "file": "04_cobalt_split_po.pdf",
+    "kind": "Edge case 3",
+    "expected": "HOLD",
+    "title": "Split PO overrun",
+    "story": "5 loads at the agreed rate looks fine, but 7 of the 10 were already billed."
+  },
+  {
+    "file": "05_evergreen_scanned_no_po.pdf",
+    "kind": "Edge case 4",
+    "expected": "REVIEW",
+    "title": "Scanned, no PO number",
+    "story": "A photographed-quality image with no PO reference. Needs vision and inference."
+  },
+  {
+    "file": "06_brightline_tax_inclusive.pdf",
+    "kind": "Variation",
+    "expected": "APPROVED",
+    "title": "Tax inside prices, small variance",
+    "story": "Prices include tax and one is 1.2% high: inside tolerance."
+  },
+  {
+    "file": "07_apex_no_invoice_number.pdf",
+    "kind": "Variation",
+    "expected": "HOLD",
+    "title": "No invoice number",
+    "story": "Critical information missing. Drafts the supplier email."
+  },
+  {
+    "file": "08_unknown_supplier.pdf",
+    "kind": "Variation",
+    "expected": "REJECTED",
+    "title": "Unknown supplier",
+    "story": "A polished invoice from a company that was never onboarded."
+  }
+]
