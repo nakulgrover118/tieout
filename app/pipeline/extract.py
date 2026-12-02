@@ -22,9 +22,11 @@ log = logging.getLogger("tieout.extract")
 
 MAX_PAGES = 6
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
-# Fastest first: transcribing an invoice does not need a large model, and the
-# grounding and arithmetic checks catch a bad read. Later entries are spares.
-DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3.8-flash"]
+# Transcribing an invoice does not need a large model, and the grounding and
+# arithmetic checks catch a bad read. The larger spare is slower and often busy,
+# so it is only tried after the fast models have had a second chance.
+FAST_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"]
+SPARE_MODELS = ["gemini-flash-latest"]
 ATTEMPT_TIMEOUT, TOTAL_TIMEOUT = 15, 40  # seconds; someone is watching the screen
 
 FIELDS = [
@@ -91,9 +93,9 @@ def inspect_file(data: bytes) -> dict:
     raise ExtractionError("Unsupported file type. Upload a PDF, PNG or JPG invoice.")
 
 
-def gemini_models():
+def fast_models():
     configured = os.getenv("GEMINI_MODEL", "").strip()
-    return ([configured] if configured else []) + [m for m in DEFAULT_MODELS if m != configured]
+    return ([configured] if configured else []) + [m for m in FAST_MODELS if m != configured]
 
 
 def call_gemini(data: bytes, mime: str, api_key: str):
@@ -136,17 +138,16 @@ def call_gemini(data: bytes, mime: str, api_key: str):
         return None
 
     with httpx.Client(timeout=ATTEMPT_TIMEOUT) as client:
-        # Try every model once before waiting and retrying the ones that were busy.
-        for round_models in (gemini_models(), busy):
+        # Fast models, then the busy ones again after a pause, then the spare.
+        for round_number, round_models in enumerate((fast_models(), busy, SPARE_MODELS)):
+            if round_number == 1 and busy:
+                time.sleep(2)
             for model in list(round_models):
                 if time.monotonic() > deadline:
                     break
                 parsed = attempt(client, model)
                 if parsed is not None:
                     return parsed, model
-            if not busy or time.monotonic() > deadline:
-                break
-            time.sleep(2)
     raise ExtractionError("; ".join(dict.fromkeys(errors)) or "timed out")
 
 

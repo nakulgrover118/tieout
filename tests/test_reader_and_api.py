@@ -53,6 +53,22 @@ def test_api_failure_uses_the_backup_reader(monkeypatch, status):
     assert extraction["invoice_number"] == "APX-2026-1042"
 
 
+def test_busy_fast_model_is_retried_before_the_slow_spare(monkeypatch):
+    calls = []
+
+    def handler(request):
+        model = request.url.path.rsplit("/", 1)[-1].split(":")[0]
+        calls.append(model)
+        if len(calls) <= 2:
+            return httpx.Response(503, json={})
+        return reply({"document_type": "invoice", "line_items": []})
+
+    fake_gemini(monkeypatch, handler)
+    _, meta = extract.read_document(CLEAN, extract.inspect_file(CLEAN))
+    assert calls == extract.FAST_MODELS + extract.FAST_MODELS[:1]
+    assert meta["engine"].startswith("AI")
+
+
 def test_garbage_reply_uses_the_backup_reader(monkeypatch):
     fake_gemini(monkeypatch, lambda request: httpx.Response(200, text="<html>nope</html>"))
     _, meta = extract.read_document(CLEAN, extract.inspect_file(CLEAN))
